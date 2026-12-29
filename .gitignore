@@ -1,0 +1,8 @@
+node_modules/
+frames*/
+seq/
+*.wav
+*.mp3
+*.onnx
+.env*
+proj*/index.html

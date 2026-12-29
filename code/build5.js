@@ -1,0 +1,7 @@
+const fs=require('fs'),N='node_modules/@fontsource/',b=p=>fs.readFileSync(p).toString('base64');
+const ff=(n,w,p)=>`@font-face{font-family:${n};font-weight:${w};src:url(data:font/woff2;base64,${b(N+p)})}`;
+const css=[500,700,900].map(w=>ff('Kufam',w,`kufam/files/kufam-latin-${w}-normal.woff2`)).join('')+ff('AmiriQ',400,'amiri-quran/files/amiri-quran-arabic-400-normal.woff2');
+const im=Object.fromEntries(['doc','cm','mac','pg'].map(k=>[k,'data:image/jpeg;base64,'+b(`proj2/${k}.jpg`)]));
+fs.writeFileSync('proj5/index.html',`<!doctype html><meta charset=utf8><style>${css}body{margin:0;background:#000}</style><canvas id=c width=1080 height=1920></canvas><script>window.DATA=${fs.readFileSync('proj5/data.json','utf8')};window.SRC=${JSON.stringify(im)}</script><script>
+window.ready=(async()=>{await Promise.all(['500 40px Kufam','700 40px Kufam','900 40px Kufam'].map(f=>document.fonts.load(f)).concat(document.fonts.load('400 40px AmiriQ','ﷺ')));window.IMGS={};for(const k in SRC){const i=new Image();i.src=SRC[k];await i.decode();IMGS[k]=i}
+const s=document.createElement('script');s.textContent=document.getElementById('src').textContent;document.body.append(s);const g=c.getContext('2d');window.frame=(t,q)=>{draw(g,t);return c.toDataURL('image/jpeg',q||.95).split(',')[1]};return [...document.fonts].map(f=>f.family+f.weight+f.status).join()})()</script><script type=text/plain id=src>${fs.readFileSync('code/scene5.js','utf8')}</script>`);
