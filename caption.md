@@ -7,6 +7,7 @@ Pembawanya, tantangannya, dan kabar masa depannya.
 
 Alasan mana yang paling mengena buat kamu? Tulis di komentar.
 Follow @kanghamdan.s
+🎁 BONUS: komen "MAU", nanti PDF rujukan lengkapnya dikirim lewat DM.
 
 #AlQuran #KebenaranAlQuran #DakwahIslam #BelajarIslam #kanghamdan
 
@@ -16,6 +17,7 @@ Catatan orang-orang non-Muslim sendiri menyebutnya: Doctrina Jacobi, Thomas, Seb
 
 Catatan ini tidak membuktikan kenabian, tapi menunjukkan beliau tokoh nyata.
 Simpan dulu, lanjut ke Bagian 2. Follow @kanghamdan.s
+🎁 BONUS: komen "MAU", nanti PDF rujukan lengkapnya dikirim lewat DM.
 
 #NabiMuhammad #SejarahIslam #FaktaSejarah #DakwahIslam #kanghamdan
 
@@ -25,6 +27,7 @@ Ditambah Kronik Khuzistan dan daftar penguasa Arab berbahasa Suriah.
 
 Sudah nonton Bagian 1? Cek di profil.
 Follow @kanghamdan.s
+🎁 BONUS: komen "MAU", nanti PDF rujukan lengkapnya dikirim lewat DM.
 
 #NabiMuhammad #SejarahIslam #ManuskripKuno #DakwahIslam #kanghamdan
 
@@ -34,6 +37,7 @@ Periksa hidupnya. Hidupnya terbuka, ajarannya terang.
 
 Silakan periksa, lalu nilai dengan jujur.
 Follow @kanghamdan.s
+🎁 BONUS: komen "MAU", nanti PDF rujukan lengkapnya dikirim lewat DM.
 
 #BuktiKenabian #NabiMuhammad #Sirah #DakwahIslam #kanghamdan
 
@@ -43,6 +47,7 @@ Dalil utamanya tetap Al-Qur’an dan hadits shahih. Kisah raja India adalah trad
 
 Sudah pernah dengar kisah ini? Tulis di komentar.
 Follow @kanghamdan.s
+🎁 BONUS: komen "MAU", nanti PDF rujukan lengkapnya dikirim lewat DM.
 
 #MukjizatNabi #BulanTerbelah #SejarahIslam #DakwahIslam #kanghamdan
 
@@ -54,3 +59,11 @@ Follow @kanghamdan.s
 - **03:** Chronica Minora: fragmen ±636, Kronik Khuzistan, daftar penguasa.
 - **04:** R. Bosworth Smith, *Mohammed and Mohammedanism* (1874), hlm. 17; Shahih Bukhari no. 7.
 - **05:** QS Al-Qamar: 1; Shahih Bukhari no. 3868; *Tuhfat al-Mujahidin*, terj. Rowlandson (1833), hlm. 55–56.
+
+---
+
+# Pesan DM untuk yang komen "MAU"
+Assalamu’alaikum, terima kasih sudah menyimak 🙏
+Ini bonusnya: PDF rujukan lengkap seri Bukti Kebenaran Al-Qur’an dan Kenabian.
+Silakan dibaca dan diperiksa sendiri. Semoga bermanfaat.
+(lampirkan rujukan-lengkap-kanghamdan.pdf)
