@@ -1,0 +1,33 @@
+const {chromium}=require('playwright'),fs=require('fs'),{execFileSync}=require('child_process');
+const b=p=>fs.readFileSync(p).toString('base64'),N='node_modules/@fontsource/';
+const css=[500,700,900].map(w=>`@font-face{font-family:Kufam;font-weight:${w};src:url(data:font/woff2;base64,${b(N+`kufam/files/kufam-latin-${w}-normal.woff2`)})}`).join('')+`@font-face{font-family:AmiriQ;src:url(data:font/woff2;base64,${b(N+'amiri-quran/files/amiri-quran-arabic-400-normal.woff2')})}`;
+// sampul mushaf diambil dari bingkai video 01
+const buf=execFileSync('ffmpeg',['-v','error','-ss','2.4','-i','video/01-tiga-alasan-al-quran.mp4','-frames:v','1','-f','image2pipe','-c:v','png','-'],{maxBuffer:2e7});
+const img={f1:'data:image/png;base64,'+buf.toString('base64')};
+for(const[k,p]of Object.entries({doc:'proj2/doc.jpg',cm:'proj2/cm.jpg',mac:'proj2/mac.jpg',pg:'proj2/pg.jpg',frag:'proj3/frag.jpg',khuz:'proj3/khuz.jpg',memo:'proj3/memo.jpg',bs:'proj6/bs.jpg'}))img[k]='data:image/jpeg;base64,'+b(p);
+(async()=>{const br=await chromium.launch(),p=await br.newPage();await p.setContent(`<style>${css}</style><canvas id=c width=1080 height=1920></canvas>`);
+await p.evaluate(async src=>{await Promise.all([500,700,900].map(w=>document.fonts.load(w+' 40px Kufam')));await document.fonts.load('400 40px AmiriQ','ﷺ');window.I={};for(const k in src){const i=new Image();i.src=src[k];await i.decode();I[k]=i}},img);
+for(let n=1;n<=5;n++){const u=await p.evaluate(n=>{const g=c.getContext('2d'),W=1080,H=1920,gold='#FFD465',white='#F6F2E6';g.clearRect(0,0,W,H);
+const bg=g.createRadialGradient(540,1000,80,540,1000,1300);const col=n==1?['#2A4596','#15245A','#070C22']:['#1D4740','#0F2A27','#050E0D'];bg.addColorStop(0,col[0]);bg.addColorStop(.5,col[1]);bg.addColorStop(1,col[2]);g.fillStyle=bg;g.fillRect(0,0,W,H);
+const T=(s,x,y,max,col,w=900,mw=920,al='center')=>{g.font=`${w} 100px Kufam`;const z=Math.min(max,mw/g.measureText(s).width*100);g.font=`${w} ${z}px Kufam`;g.textAlign=al;g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=24;g.fillStyle=col;g.fillText(s,x,y);g.shadowBlur=0};
+const pill=(s,y,bgc=gold,fc='#071412')=>{g.font='900 42px Kufam';const w=g.measureText(s).width+80;g.fillStyle=bgc;g.beginPath();g.roundRect(540-w/2,y-58,w,82,41);g.fill();g.fillStyle=fc;g.textAlign='center';g.fillText(s,540,y)};
+const sheet=(k,x,y,h,r)=>{const i=I[k],s=Math.min(h/i.height,640/i.width);g.save();g.translate(x,y);g.rotate(r);g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=45;g.shadowOffsetY=22;g.fillStyle='#F2E9D3';g.fillRect(-i.width*s/2,-i.height*s/2,i.width*s,i.height*s);g.shadowColor='transparent';g.globalCompositeOperation='multiply';g.drawImage(i,-i.width*s/2,-i.height*s/2,i.width*s,i.height*s);g.restore()};
+if(n==1){pill('3 ALASAN',400);T('Dari mana',540,540,100,white,700);T('Al-Qur’an',540,720,190,gold);T('berasal?',540,860,130,white);
+ const o=document.createElement('canvas');o.width=520;o.height=680;const q=o.getContext('2d');q.drawImage(I.f1,280,850,520,680,0,0,520,680);q.globalCompositeOperation='destination-in';q.filter='blur(22px)';q.fillRect(42,40,436,600);
+ const gl=g.createRadialGradient(540,1250,50,540,1250,520);gl.addColorStop(0,'rgba(255,212,101,.4)');gl.addColorStop(1,'rgba(255,212,101,0)');g.fillStyle=gl;g.fillRect(0,730,W,1040);g.drawImage(o,540-281,920,562,735)}
+if(n==2){pill('BAGIAN 1',400);g.font='900 110px Kufam';const m=g.measureText('Muhammad').width,x=540-(m+130)/2;g.textAlign='left';g.fillStyle=white;g.fillText('Muhammad',x,540);g.font='400 120px AmiriQ';g.fillStyle=gold;g.fillText('ﷺ',x+m+24,545);T('BUKAN',540,720,200,white);T('TOKOH FIKTIF',540,880,150,gold);
+ sheet('doc',300,1260,600,-.14);sheet('cm',480,1230,620,-.05);sheet('mac',650,1250,630,.05);sheet('pg',800,1300,610,.14);pill('Catatan non-Muslim',1650,'#F0563A',white)}
+if(n==3){pill('BAGIAN 2',400);T('Nama Muhammad',540,540,110,white,700);T('di lembar',540,670,110,white,700);T('Bible',540,900,250,gold);
+ sheet('memo',760,1330,260,.12);sheet('khuz',660,1270,620,.06);sheet('frag',410,1300,660,-.08);pill('sekitar tahun 636',1650,'#F0563A',white)}
+if(n==4){pill('BUKTI KENABIAN',400);T('Mengaku nabi?',540,560,130,white);T('Periksa',540,760,210,gold);T('hidupnya.',540,930,170,gold);
+ sheet('bs',540,1330,660,-.03);g.strokeStyle=gold;g.lineWidth=34;g.lineCap='round';g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=30;g.beginPath();g.arc(700,1400,150,0,7);g.stroke();g.beginPath();g.moveTo(808,1508);g.lineTo(930,1630);g.stroke();g.shadowBlur=0}
+if(n==5){T('Raja India',540,470,170,white);T('& bulan',540,640,150,white,700);T('terbelah',540,830,200,gold);
+ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};for(let i=0;i<90;i++){g.globalAlpha=.3+.5*rnd(i*9);g.fillStyle=white;g.beginPath();g.arc(rnd(i)*W,rnd(i*3+2)*1300,1.5+2.5*rnd(i*7),0,7);g.fill()}g.globalAlpha=1;
+ g.save();g.translate(640,1120);const r=200,gr=g.createRadialGradient(0,0,r*.6,0,0,r*2.3);gr.addColorStop(0,'rgba(255,244,200,.4)');gr.addColorStop(1,'rgba(255,244,200,0)');g.fillStyle=gr;g.fillRect(-500,-500,1000,1000);
+ for(const sd of[-1,1]){g.save();g.translate(sd*84,sd*12);g.rotate(sd*.12);g.beginPath();g.arc(0,0,r,sd<0?Math.PI/2:-Math.PI/2,sd<0?Math.PI*1.5:Math.PI/2);g.closePath();g.fillStyle='#F6ECC4';g.fill();g.clip();g.fillStyle='rgba(150,135,95,.35)';for(let i=0;i<9;i++){g.beginPath();g.arc((rnd(i*3)-.5)*r*1.7,(rnd(i*5+1)-.5)*r*1.7,r*(.06+.12*rnd(i*7)),0,7);g.fill()}g.restore()}g.restore();
+ g.fillStyle='#030B0A';const dome=(x,y,r)=>{g.beginPath();g.moveTo(x-r,y);g.bezierCurveTo(x-r*1.25,y-r*.9,x-r*.2,y-r*1.15,x,y-r*1.6);g.bezierCurveTo(x+r*.2,y-r*1.15,x+r*1.25,y-r*.9,x+r,y);g.fill()};
+ g.fillRect(0,1560,W,360);g.fillRect(80,1470,200,100);dome(180,1470,90);g.fillRect(830,1440,190,130);dome(925,1440,84);for(let x=10;x<W;x+=54)g.fillRect(x,1534,30,30);
+ g.translate(360,1560);g.beginPath();g.moveTo(-62,0);g.quadraticCurveTo(-52,-115,0,-125);g.quadraticCurveTo(52,-115,62,0);g.fill();g.beginPath();g.arc(0,-156,32,0,7);g.fill();g.beginPath();g.moveTo(-34,-178);g.lineTo(-36,-220);g.lineTo(-14,-196);g.lineTo(0,-232);g.lineTo(14,-196);g.lineTo(36,-220);g.lineTo(34,-178);g.fill();g.strokeStyle='#030B0A';g.lineWidth=24;g.lineCap='round';g.beginPath();g.moveTo(36,-96);g.lineTo(94,-170);g.stroke();g.setTransform(1,0,0,1,0,0)}
+g.font='700 36px Kufam';const s='@kanghamdan.s',w=g.measureText(s).width;g.fillStyle='rgba(8,12,32,.55)';g.beginPath();g.roundRect(540-w/2-28,1780,w+56,62,31);g.fill();g.fillStyle='#fff';g.textAlign='center';g.fillText(s,540,1823);
+return c.toDataURL('image/jpeg',.93).split(',')[1]},n);fs.writeFileSync(`thumbnail/0${n}.jpg`,Buffer.from(u,'base64'))}
+await br.close()})()
